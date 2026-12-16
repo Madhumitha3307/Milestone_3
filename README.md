@@ -1,80 +1,230 @@
-# Task Management System
+# Task Management System API
 
-A REST API built using Node.js, Express.js, MongoDB and Mongoose to manage tasks.
+A RESTful Task Management API developed using Node.js, Express.js, MongoDB, and Mongoose. This project allows users to create, view, update, delete, filter, search, and manage tasks through API endpoints.
 
-## Features
+## 🚀 Live Deployment
+
+**Live API URL:**  
+https://milestone-3-335h.onrender.com
+
+**GitHub Repository:**  
+https://github.com/Madhumitha3307/Milestone_3
+
+## 📌 Features
 
 - Create new tasks
-- View all tasks
-- View a single task
-- Update tasks
+- Retrieve all tasks
+- Retrieve a task by ID
+- Update existing tasks
 - Delete tasks
-- Filter tasks by status and priority
+- Filter tasks by status
+- Filter tasks by priority
 - Search tasks by title
-- Sort tasks by creation date and due date
-- View task summary
+- Sort tasks by latest and oldest creation date
+- Sort tasks by due date
+- View task summary and statistics
 - Input validation and error handling
+- MongoDB Atlas database integration
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Node.js
 - Express.js
-- MongoDB
+- MongoDB Atlas
 - Mongoose
+- JavaScript
 - Postman
+- Git and GitHub
+- Render
 
-## Installation
+## 📂 Project Structure
 
-1. Clone the repository.
-2. Install dependencies:
+```text
+Task Management System/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   └── taskModel.js
+│
+├── controllers/
+│   └── taskController.js
+│
+├── routes/
+│   └── taskRoutes.js
+│
+├── middleware/
+│   └── errorMiddleware.js
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── server.js
+└── README.md
+```
 
-   npm install
+## ⚙️ Installation and Setup
 
-3. Create a `.env` file:
+### 1. Clone the Repository
 
-   PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/Taskmanagement
+```bash
+git clone https://github.com/Madhumitha3307/Milestone_3.git
+```
 
-4. Start the server:
+### 2. Navigate to the Project Folder
 
-   npm run dev
+```bash
+cd Milestone_3
+```
 
-## API Endpoints
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the root directory.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
+
+Replace `your_mongodb_connection_string` with your MongoDB Atlas connection string.
+
+### 5. Start the Server
+
+For development:
+
+```bash
+npm run dev
+```
+
+For production:
+
+```bash
+npm start
+```
+
+The server will run at:
+
+```text
+http://localhost:5000
+```
+
+## 🔗 API Endpoints
+
+Base URL:
+
+```text
+https://milestone-3-335h.onrender.com
+```
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Server status |
-| POST | /api/tasks | Create task |
-| GET | /api/tasks | Get all tasks |
-| GET | /api/tasks/:id | Get task by ID |
-| PATCH | /api/tasks/:id | Update task |
-| DELETE | /api/tasks/:id | Delete task |
-| GET | /api/tasks/stats | Task summary |
+| GET | `/` | Check API status |
+| POST | `/api/tasks` | Create a new task |
+| GET | `/api/tasks` | Get all tasks |
+| GET | `/api/tasks/:id` | Get task by ID |
+| PATCH | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/api/tasks/stats` | Get task summary |
 
-## Filtering and Searching
+## 🔍 Filtering, Searching and Sorting
 
-- `/api/tasks?status=Pending`
-- `/api/tasks?priority=High`
-- `/api/tasks?search=assignment`
+| Feature | Endpoint |
+|---|---|
+| Filter by status | `/api/tasks?status=Pending` |
+| Filter by priority | `/api/tasks?priority=High` |
+| Search by title | `/api/tasks?search=assignment` |
+| Sort latest first | `/api/tasks?sort=latest` |
+| Sort oldest first | `/api/tasks?sort=oldest` |
+| Sort by due date | `/api/tasks?sort=dueDate` |
 
-## Sorting
+## 📝 Sample Task JSON
 
-- `/api/tasks?sort=latest`
-- `/api/tasks?sort=oldest`
-- `/api/tasks?sort=dueDate`
+Use this JSON body when creating a task through Postman:
 
-## Task Status
+```json
+{
+  "title": "Complete Project Report",
+  "description": "Prepare the Milestone 3 project report",
+  "status": "Pending",
+  "priority": "High",
+  "dueDate": "2026-12-28"
+}
+```
+
+## 📊 Task Status Values
 
 - Pending
 - In Progress
 - Completed
 
-## Task Priority
+## ⚡ Task Priority Values
 
 - Low
 - Medium
 - High
 
-## Author
+## 🧪 API Testing
 
-Madhumitha P
+The API was tested using Postman.
+
+Testing includes:
+
+- Creating tasks
+- Retrieving tasks
+- Updating tasks
+- Deleting tasks
+- Filtering and searching tasks
+- Sorting tasks
+- Task summary
+- Invalid input validation
+- Error handling
+
+## ☁️ Deployment
+
+The application is deployed using Render.
+
+MongoDB Atlas is used as the cloud database.
+
+**Live API:**  
+https://milestone-3-335h.onrender.com
+
+Note: The free Render instance may take some time to respond after a period of inactivity.
+
+## 🔐 Environment Variables
+
+The following environment variables are required:
+
+| Variable | Description |
+|---|---|
+| `PORT` | Server port |
+| `MONGO_URI` | MongoDB connection string |
+
+Sensitive environment variables are stored separately and are not committed to GitHub.
+
+## 🤖 AI Usage
+
+AI tools were used as learning and development assistants to understand concepts, troubleshoot errors, improve code, and prepare project documentation.
+
+The project implementation and testing were carried out as part of the Milestone 3 learning process.
+
+## 👩‍💻 Author
+
+**Madhumitha P**
+
+Prathyusha Engineering College  
+Department of Computer Science and Engineering – Artificial Intelligence and Machine Learning
+
+---
+
+⭐ Thank you for visiting the Task Management System API project!
